@@ -47,17 +47,21 @@ const SideNav = () => {
         ></div>
       )}
 
-      <button
-        aria-label="Open menu"
-        className="ml-6"
-        onClick={isNavShowHandler}
-      >
-        <img src={burger} alt="" className="text-textColor text-2xl cursor-pointer w-8" />
-      </button>
-      <Link to="/yourCart" aria-label="Cart" className="flex items-center ml-4 text-textColor">
+      <Link to="/yourCart" aria-label="Cart" className="flex items-center ml-6 text-textColor">
         <FontAwesomeIcon icon={faCartShopping} className="text-2xl" />
         <CartBadge />
       </Link>
+      <button
+        aria-label="Open menu"
+        className="ml-4 flex items-center"
+        onClick={isNavShowHandler}
+      >
+        <img
+          src={burger}
+          alt=""
+          className="w-7 brightness-0 invert opacity-80 hover:opacity-100 duration-200 cursor-pointer"
+        />
+      </button>
       <Transition
         nodeRef={transitionRef}
         in={isNavShown}
@@ -152,7 +156,7 @@ const SideNav = () => {
             </div>
             <div className="sideFooter mt-auto">
               <Button
-                className=" hover:bg-hoveredGreyBtn bg-greyBtn font-semibold text-xs w-full rounded-xl py-3 mb-4 shadow-md"
+                className="border border-line hover:border-accent text-ink font-semibold text-xs w-full rounded-xl py-3 mb-4"
                 to="auth/login"
                 onClick={() => {
                   isNavHideHandler();
@@ -163,7 +167,7 @@ const SideNav = () => {
               </Button>
               <Button
                 to="auth/register"
-                className="bg-accent hover:bg-accentHover font-semibold text-xs w-full rounded-xl py-3 mb-4 shadow-md"
+                className="bg-accent hover:bg-accentHover text-onAccent font-semibold text-xs w-full rounded-xl py-3 mb-4 shadow-md"
                 onClick={() => {
                   isNavHideHandler();
                   scrollToTop();
