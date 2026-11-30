@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCartShopping, faMagnifyingGlass, faXmark } from "@fortawesome/free-solid-svg-icons";
 import Transition from "react-transition-group/Transition";
@@ -13,7 +13,18 @@ import { useUserAuth } from "../../setup/context/user-auth-context";
 const SideNav = () => {
   const [isNavShown, setIsNavShown] = useState(false);
 
-  const { user } = useUserAuth();
+  const { user, logOut } = useUserAuth();
+  const navigate = useNavigate();
+
+  const signOut = async () => {
+    try {
+      await logOut();
+      isNavHideHandler();
+      navigate("/");
+    } catch {
+      // sign-out failed (e.g. offline); the menu stays open
+    }
+  };
 
   const transitionRef = useRef<HTMLDivElement>(null);
 
@@ -77,9 +88,9 @@ const SideNav = () => {
             }}
           >
             <div className="top flex justify-between pb-9">
-              <div className="user flex items-center">
-                <img src={profile} alt="" className="w-10 rounded-md mr-2" />
-                Guest
+              <div className="user flex items-center min-w-0">
+                <img src={profile} alt="" className="w-10 rounded-md mr-2 shrink-0" />
+                <span className="truncate">{user ? user.email : "Guest"}</span>
               </div>
               <button aria-label="Close menu" onClick={isNavHideHandler}>
                 <FontAwesomeIcon
@@ -155,26 +166,38 @@ const SideNav = () => {
               </ul>
             </div>
             <div className="sideFooter mt-auto">
-              <Button
-                className="border border-line hover:border-accent text-ink font-semibold text-xs w-full rounded-xl py-3 mb-4"
-                to="auth/login"
-                onClick={() => {
-                  isNavHideHandler();
-                  scrollToTop();
-                }}
-              >
-                Login
-              </Button>
-              <Button
-                to="auth/register"
-                className="bg-accent hover:bg-accentHover text-onAccent font-semibold text-xs w-full rounded-xl py-3 mb-4 shadow-md"
-                onClick={() => {
-                  isNavHideHandler();
-                  scrollToTop();
-                }}
-              >
-                Signup
-              </Button>
+              {user ? (
+                <button
+                  type="button"
+                  onClick={signOut}
+                  className="border border-line hover:border-accent text-ink font-semibold text-xs w-full rounded-xl py-3 mb-4 duration-200"
+                >
+                  Sign out
+                </button>
+              ) : (
+                <>
+                  <Button
+                    className="border border-line hover:border-accent text-ink font-semibold text-xs w-full rounded-xl py-3 mb-4"
+                    to="auth/login"
+                    onClick={() => {
+                      isNavHideHandler();
+                      scrollToTop();
+                    }}
+                  >
+                    Login
+                  </Button>
+                  <Button
+                    to="auth/register"
+                    className="bg-accent hover:bg-accentHover text-onAccent font-semibold text-xs w-full rounded-xl py-3 mb-4 shadow-md"
+                    onClick={() => {
+                      isNavHideHandler();
+                      scrollToTop();
+                    }}
+                  >
+                    Signup
+                  </Button>
+                </>
+              )}
               <p className="my-4 text-xs text-center text-muted">
                 <span>Copyright © 2023</span>
               </p>
